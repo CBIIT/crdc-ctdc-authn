@@ -77,6 +77,25 @@ function getRasFieldFromAliases(info, fields) {
     return field ? getRasField(info, field) : RAS_FIELD_MISSING;
 }
 
+function getRasUserOrg(userInfo) {
+    const orgRoles = userInfo.linked_era_role_affiliation?.org_roles;
+    if (!Array.isArray(orgRoles)) return RAS_FIELD_MISSING;
+
+    const orgNames = new Set();
+    for (const orgRole of orgRoles) {
+        if (!Array.isArray(orgRole?.organizations)) continue;
+
+        for (const organization of orgRole.organizations) {
+            const nameEntry = Object.entries(organization ?? {}).find(([field, value]) =>
+                /^org_name\d*$/.test(field) && typeof value === 'string' && value.trim()
+            );
+            if (nameEntry) orgNames.add(nameEntry[1].trim());
+        }
+    }
+
+    return [...orgNames].join(', ') || RAS_FIELD_MISSING;
+}
+
 function getTxnFromAccessToken(accessToken) {
     if (typeof accessToken !== 'string' || accessToken.trim() === '') {
         return { txn: NA, status: 'missing' };
@@ -143,7 +162,7 @@ function logNihCadrFields(eventType, {
         bytes: headers['content-length'] ?? NA,
         duration: duration ?? NA,
         user_country_name: NA,
-        user_org: RAS_FIELD_MISSING,
+        user_org: getRasUserOrg(safeUserInfo),
         user_email: getRasField(safeUserInfo, 'email'),
         associated_study: associated_study ?? NA,
         eRA_commons_id: getRasField(
