@@ -1,6 +1,6 @@
 {
   "name": "crdc-ctdc-auth",
-  "version": "1.1.0",
+  "version": "1.2.1",
   "private": true,
   "engines": {
     "node": "^24.0.0"
@@ -12,8 +12,6 @@
     "test:coverage": "NODE_ENV=test jest --coverage"
   },
   "dependencies": {
-    "buffer-equal-constant-time": "^1.0.1",
-    "config": "^3.3.11",
     "cookie-parser": "^1.4.6",
     "cors": "^2.8.5",
     "debug": "~2.6.9",
@@ -23,16 +21,12 @@
     "express-session": "^1.17.3",
     "googleapis": "^152.0.0",
     "http-errors": "~1.6.3",
-    "http-proxy-middleware": "^4.0.0",
     "jsonwebtoken": "^9.0.0",
-    "jwa": "^1.4.1",
     "morgan": "^1.11.0",
-    "mysql": "^2.18.1",
     "mysql2": "^3.22.0",
     "neo4j-driver": "^5.5.0",
     "node-fetch": "^2.6.9",
-    "nodemailer": "^9.0.3",
-    "underscore": "^1.13.6",
+    "nodemailer": "^10.6.6",
     "uuid": "^11.1.1",
     "winston": "^3.19.0"
   },
@@ -42,23 +36,28 @@
     "supertest": "^7.2.2"
   },
   "overrides": {
-    "brace-expansion": "^2.0.3",
+    "brace-expansion@<3": "^2.0.3",
     "picomatch": "^4.0.4",
     "ip-address": "^10.3.1",
-    "body-parser": "1.20.6",
+    "body-parser": "1.20.9",
     "form-data": "4.0.6",
     "qs": "^6.15.2",
-    "mysql2": "$mysql2"
+    "mysql2": "$mysql2",
+    "gaxios": {
+      "rimraf": "^6.1.4"
+    }
   },
   "comments": {
     "overrides": "Security fixes for transitive dependencies",
-    "brace-expansion": "CVE-2026-33750 (HIGH) - DoS via zero-step sequences. Fixed in v2.0.3+",
+    "brace-expansion": "CVE-2026-33750 - keep older dependency branches on patched v2.0.3+ while allowing minimatch v11 to use its compatible v5 dependency.",
     "picomatch": "CVE-2026-33672, CVE-2026-33671 (LOW) - Method injection and ReDoS. Fixed in v4.0.4+",
     "ip-address": "CVE-2026-54272, CVE-2026-69198, CVE-2026-69192 - SSRF and trust-boundary bypasses. Fixed in v10.3.1+",
-    "body-parser": "CVE-2026-12590 - invalid limits can disable request-size enforcement. Fixed in v1.20.6+",
+    "body-parser": "CVE-2026-12590 and CVE-2026-111181 - request-body parsing fixes. Fixed in v1.20.9+.",
     "form-data": "CVE-2026-12143 - multipart field and filename CRLF injection. Fixed in v4.0.6+",
     "qs": "CVE-2026-8723 - comma-array stringify denial of service. Fixed in v6.15.2+",
     "morgan": "CVE-2026-5078 - remote-user log forging. Fixed in v1.11.0+",
-    "mysql2": "GHSA-3f6p-5ww8-9rcr (HIGH) - auth plugin downgrade can expose plaintext credentials. Fixed in v3.22.0+"
+    "mysql2": "GHSA-3f6p-5ww8-9rcr (HIGH) - auth plugin downgrade can expose plaintext credentials. Fixed in v3.22.0+",
+    "nodemailer": "Upgrade to v10.6.6 to include the reported v10 security fixes; Node 24 is supported.",
+    "gaxios": "Use rimraf v6.1.4+ for patched glob/minimatch dependencies (CVE-2026-118773 and CVE-2026-118764)."
   }
 }
