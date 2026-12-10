@@ -4,7 +4,7 @@ ENV NODE_ENV=production
 WORKDIR /usr/src/app
 
 # Upgrade OpenSSL runtime libraries to patched Alpine packages.
-RUN apk upgrade --no-cache libcrypto3 libssl3
+RUN apk upgrade --no-cache libcrypto3 libssl3 zlib
 
 COPY package.json ./
 # Install production dependencies, then remove npm from the immutable runtime

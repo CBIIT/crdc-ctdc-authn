@@ -6,8 +6,9 @@ sessions/
 logs/
 yaml/
 newrelic_agent.log
-.env
+.env*
 /coverage
 .DS_Store
 .agents/
 .github/
+
